@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jhuan Huang · Mathematics, National Taiwan University</title>
+<meta name="description" content="Jhuan Huang, master's student in mathematics at National Taiwan University. Probability theory, statistical physics and differential geometry.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --ink: #1f1d1a;
+    --muted: #6b665e;
+    --rule: #e4e0d8;
+    --accent: #7a2e1f;
+    --accent-soft: #f3e9e4;
+    --card: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161513;
+      --ink: #ece8e1;
+      --muted: #a39d93;
+      --rule: #2e2b27;
+      --accent: #e0a08c;
+      --accent-soft: #2a201c;
+      --card: #1c1b18;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "EB Garamond", Georgia, "Times New Roman", serif;
+    font-size: 20px; line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color .15s; }
+  a:hover { border-bottom-color: currentColor; }
+
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 28px; }
+
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--rule);
+  }
+  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 56px; }
+  nav .name { font-family: Inter, system-ui, sans-serif; font-weight: 600; font-size: 15px; color: var(--ink); letter-spacing: .01em; }
+  nav ul { list-style: none; display: flex; gap: 22px; margin: 0; padding: 0; }
+  nav ul a { font-family: Inter, system-ui, sans-serif; font-size: 14px; color: var(--muted); }
+  nav ul a:hover { color: var(--ink); border-bottom-color: transparent; }
+
+  header.hero { padding: 88px 0 40px; }
+  .hero h1 { font-size: 56px; font-weight: 500; line-height: 1.05; margin: 0 0 18px; letter-spacing: -.01em; }
+  .hero .role { font-family: Inter, system-ui, sans-serif; font-size: 15px; color: var(--muted); margin: 0; line-height: 1.7; }
+  .hero .role strong { color: var(--ink); font-weight: 500; }
+  .contact { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip {
+    font-family: Inter, system-ui, sans-serif; font-size: 13.5px;
+    padding: 6px 12px; border: 1px solid var(--rule); border-radius: 999px;
+    color: var(--ink); background: var(--card);
+  }
+  .chip:hover { border-color: var(--accent); color: var(--accent); }
+
+  section { padding: 36px 0; border-top: 1px solid var(--rule); }
+  h2 {
+    font-family: Inter, system-ui, sans-serif; font-size: 12.5px; font-weight: 600;
+    letter-spacing: .14em; text-transform: uppercase; color: var(--muted);
+    margin: 0 0 20px;
+  }
+  p { margin: 0 0 14px; }
+
+  .topics { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .topic {
+    font-family: Inter, system-ui, sans-serif; font-size: 13px;
+    background: var(--accent-soft); color: var(--accent);
+    padding: 4px 10px; border-radius: 6px;
+  }
+
+  .entry { display: grid; grid-template-columns: 110px 1fr; gap: 20px; padding: 14px 0; }
+  .entry + .entry { border-top: 1px dashed var(--rule); }
+  .entry .when { font-family: Inter, system-ui, sans-serif; font-size: 13.5px; color: var(--muted); padding-top: 4px; }
+  .entry .title { font-size: 21px; font-weight: 500; line-height: 1.35; }
+  .entry .title a { color: var(--ink); }
+  .entry .title a:hover { color: var(--accent); }
+  .entry .meta { font-size: 17px; color: var(--muted); font-style: italic; margin-top: 2px; }
+  .entry .desc { font-size: 18px; margin-top: 6px; }
+  .links { margin-top: 8px; display: flex; gap: 14px; font-family: Inter, system-ui, sans-serif; font-size: 13.5px; }
+  .links a::before { content: "→ "; }
+
+  footer { padding: 40px 0 64px; border-top: 1px solid var(--rule); font-family: Inter, system-ui, sans-serif; font-size: 13px; color: var(--muted); }
+
+  @media (max-width: 600px) {
+    body { font-size: 18px; }
+    .hero h1 { font-size: 42px; }
+    header.hero { padding: 56px 0 28px; }
+    nav ul { gap: 14px; }
+    nav ul li.opt { display: none; }
+    .entry { grid-template-columns: 1fr; gap: 2px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <span class="name">Jhuan Huang</span>
+    <ul>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#writing">Articles</a></li>
+      <li class="opt"><a href="#notes">Notes</a></li>
+      <li><a href="#teaching">Teaching</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <header class="hero">
+    <h1>Jhuan Huang</h1>
+    <p class="role">
+      <strong>Master's student in Mathematics</strong><br>
+      Department of Mathematics, National Taiwan University
+    </p>
+    <div class="contact">
+      <a class="chip" href="mailto:r14221019@ntu.edu.tw">r14221019@ntu.edu.tw</a>
+      <a class="chip" href="https://www.math.ntu.edu.tw/">NTU Mathematics</a>
+    </div>
+  </header>
+
+  <section id="research">
+    <h2>Research interests</h2>
+    <p>
+      I work in probability theory, with a particular interest in its connections
+      to <em>statistical physics</em> and to <em>differential geometry</em>.
+      On the statistical-physics side, I study random systems such as directed
+      polymers and the stochastic heat flow, and the universality phenomena
+      surrounding the KPZ equation. On the geometric side, I am interested in
+      stochastic analysis on manifolds and in how geometry shapes the behavior
+      of random processes.
+    </p>
+    <div class="topics">
+      <span class="topic">Probability theory</span>
+      <span class="topic">Statistical physics</span>
+      <span class="topic">Differential geometry</span>
+      <span class="topic">Stochastic analysis</span>
+      <span class="topic">KPZ universality</span>
+    </div>
+  </section>
+
+  <section id="writing">
+    <h2>Articles</h2>
+    <div class="entry">
+      <div class="when">Oct 2026</div>
+      <div>
+        <div class="title"><a href="https://hce1939.github.io/kpz-story/">On the 2d KPZ Paper: My Story</a></div>
+        <div class="desc">An account of obtaining part of the 2d KPZ results with AI assistance, and a question about who counts as “the community” in AI-era mathematics.</div>
+        <div class="links"><a href="https://hce1939.github.io/kpz-story/">Read</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="notes">
+    <h2>Expository notes &amp; course projects</h2>
+
+    <div class="entry">
+      <div class="when">Spring 2025</div>
+      <div>
+        <div class="title"><a href="files/Quantitative_Lebesgue_Differentiation_Szemeredi.pdf">Quantitative Lebesgue Differentiation Theorem and Szemerédi Regularity Lemma</a></div>
+        <div class="meta">Final presentation, Analysis II · with Jia-Sheng Lee, Teng-Da Chang and Shih-Kai Lin</div>
+        <div class="desc">Hard versus soft analysis and the finite convergence principle; a quantitative form of the Lebesgue differentiation theorem, and its parallel with Szemerédi’s regularity lemma.</div>
+        <div class="links"><a href="files/Quantitative_Lebesgue_Differentiation_Szemeredi.pdf">Slides (PDF)</a></div>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="when">Spring 2024</div>
+      <div>
+        <div class="title"><a href="files/Huang_Unique_Continuation_Elliptic.pdf">Unique Continuation for Elliptic Equations</a></div>
+        <div class="meta">Final report, Introduction to Classifications of Manifolds</div>
+        <div class="desc">A proof of the unique continuation property for second-order elliptic inequalities on Riemannian manifolds, following Kazdan’s elementary approach rather than Carleman estimates.</div>
+        <div class="links"><a href="files/Huang_Unique_Continuation_Elliptic.pdf">Report (PDF)</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="teaching">
+    <h2>Teaching</h2>
+    <div class="entry">
+      <div class="when">2025</div>
+      <div>
+        <div class="title">Teaching Assistant, Calculus I &amp; II</div>
+        <div class="meta">National Taiwan University</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Jhuan Huang · Department of Mathematics, National Taiwan University</div>
+</footer>
+
+</body>
+</html>
